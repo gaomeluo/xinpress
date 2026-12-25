@@ -165,6 +165,7 @@ footer a:hover{color:var(--blue)}
         <a class="deploy-btn" id="deploy-hero" href="#" target="_blank" rel="noopener"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare"></a>
         <a class="btn btn-ghost btn-lg" href="https://web.inurl.link" target="_blank" rel="noopener">在线演示</a>
         <a class="btn btn-ghost btn-lg" id="github-hero" href="#" target="_blank" rel="noopener">查看开源模板</a>
+        <a class="btn btn-ghost btn-lg" href="/download/xinpress-server-v1.1.0.tar.gz" rel="noopener">服务器版下载（宝塔）</a>
       </div>
       <div class="points">
         <span>无需命令行</span><span>文章数据自有</span><span>Cloudflare 免费额度</span><span>Markdown + 富文本工具栏</span>
@@ -254,8 +255,17 @@ footer a:hover{color:var(--blue)}
   <div class="sec-head"><div class="kicker">How it works</div><h2>三步，拥有你的博客</h2><p>从点按钮到写出第一篇文章，大约 3 分钟</p></div>
   <div class="steps">
     <div class="step"><div class="num">1</div><h3>一键部署模板</h3><p>点击页面上的 Deploy 按钮，Cloudflare 会把开源模板复制到你的 GitHub 账号并自动构建站点。</p><div class="code"><span class="c"># 或手动：Use this template → 连接 Cloudflare Pages</span><br>hugo --minify <span class="c">/ public</span></div></div>
-    <div class="step"><div class="num">2</div><h3>填一次令牌</h3><p>打开 <code>/editor/</code>，填入仓库 <code>owner/repo</code> 和一个 GitHub PAT，即可进入后台，令牌仅存本机。</p><div class="code">Settings → Tokens → 勾选 <span class="c">repo</span><br>ghp_xxxxxxxxxxxx</div></div>
+    <div class="step"><div class="num">2</div><h3>设置账号密码</h3><p>打开 <code>/admin/</code> 初始化管理员账号密码，后台凭证由服务端托管，访客和作者都无需接触 GitHub 令牌。</p><div class="code">/admin/ → 设置管理员账号密码<br>账号密码登录 · 服务端托管仓库凭证</div></div>
     <div class="step"><div class="num">3</div><h3>写作并自动发布</h3><p>点「＋ 新建」写文章，「保存草稿」不上线，「发布」即提交到仓库，约 1 分钟后前台自动更新。</p><div class="code">保存 → git commit → CF Pages <span class="c">自动重建</span></div></div>
+  </div>
+</section>
+
+<section id="server" style="padding-top:20px">
+  <div class="sec-head"><div class="kicker">Self-hosted</div><h2>也可以装到自己的服务器 / 宝塔面板</h2><p>不依赖 GitHub 与 Cloudflare，一键包内含 Hugo 与全部程序，解压即用</p></div>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>下载服务器独立版</h3><p>下载完整安装包（含 Hugo 0.145.0 与预构建静态站），解压到宝塔站点目录。</p><div class="code"><a href="/download/xinpress-server-v1.1.0.tar.gz" style="color:var(--blue)">xinpress-server-v1.1.0.tar.gz</a> ≈ 19 MB</div></div>
+    <div class="step"><div class="num">2</div><h3>执行一键安装脚本</h3><p>站点目录下运行 <code>bash install-bt.sh</code>，自动初始化管理员账号、启动后台服务并生成 Nginx 配置片段。</p><div class="code">cd /www/wwwroot/你的域名 &amp;&amp; bash install-bt.sh</div></div>
+    <div class="step"><div class="num">3</div><h3>宝塔绑定站点</h3><p>网站目录指向 <code>public/</code>，配置文件粘贴 <code>nginx-bt.conf</code>，重载 Nginx 即可访问 <code>/admin/</code> 写作。</p><div class="code">保存文章 → 自动 Hugo 重建 → 约 1 秒上线</div></div>
   </div>
 </section>
 
@@ -263,8 +273,8 @@ footer a:hover{color:var(--blue)}
   <div class="sec-head"><div class="kicker">FAQ</div><h2>常见问题</h2></div>
   <div class="faq">
     <details open><summary>真的完全免费吗？需要信用卡或 Cloudflare 付费套餐吗？</summary><p>是的。模板本身 MIT 开源、永久免费；Cloudflare Pages 免费额度足够个人博客与中小站点使用，Functions 请求也在免费额度内，无需绑卡。你只需自备一个 GitHub 账号和一个域名（也可用 <code>*.pages.dev</code> 免费二级域名先跑起来）。</p></details>
-    <details><summary>为什么不用 GitHub OAuth，而要填 PAT？</summary><p>GitHub OAuth App 的回调地址不支持通配符，每个域名都要单独建一个 OAuth App，无法真正做到「一键」。PAT 模式让模板部署后零配置即可写作；若你愿意，也可按文档配置环境变量启用 OAuth 登录按钮。</p></details>
-    <details><summary>令牌存在浏览器里安全吗？会不会被别人拿去改我的仓库？</summary><p>令牌只存你自己浏览器的 localStorage，本站服务器不保存；API 反代强制校验令牌并限制路径白名单。任何拿到你 PAT 的人都能改仓库，所以请像保管密码一样保管它，泄露后去 GitHub 吊销重发即可。</p></details>
+    <details><summary>云部署版和服务器版有什么区别？</summary><p>云部署版（Deploy to Cloudflare）免服务器、免维护，文章存在你自己的 GitHub 仓库，后台凭证由 Pages Functions 服务端托管；服务器版直接把文章存在本地磁盘，适合宝塔面板 / 腾讯云 / 阿里云等普通服务器，不需要 GitHub 与 Cloudflare。两者后台、主题、功能完全一致。</p></details>
+    <details><summary>服务器版怎么升级？会不会覆盖我的文章和设置？</summary><p>后台「系统更新」只覆盖系统程序文件（layouts / functions / static/admin 等），<code>data/site.json</code>、<code>content/</code>、<code>static/uploads/</code>、<code>static/themes/</code> 全程受保护，升级不丢失任何内容与设置。</p></details>
     <details><summary>文章和图片存在哪里？以后想迁移怎么办？</summary><p>文章是仓库 <code>content/posts/*.md</code>，图片在 <code>static/img/uploads/</code>，全部是普通文件。迁移只需把仓库 clone 到新账号，重新连一次 Cloudflare Pages，零锁定。</p></details>
     <details><summary>支持自定义域名和 HTTPS 吗？</summary><p>支持。在 Cloudflare Pages 里绑定你的域名即可自动签发免费 SSL；中文博客建议按惯例完成域名备案后再接入国内可访问的节点。</p></details>
     <details><summary>能二次开发吗？比如改前台样式、加评论、接图床？</summary><p>完全可以。Hugo 模板、编辑器前端、Cloudflare Functions 全部开源且无框架锁定，改样式只需动 <code>static/css/style.css</code>，也可接入 Giscus 评论、R2 图床等。</p></details>
@@ -278,13 +288,14 @@ footer a:hover{color:var(--blue)}
     <div class="cta" style="justify-content:center;margin-top:0">
       <a class="deploy-btn" id="deploy-bottom" href="#" target="_blank" rel="noopener"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare"></a>
       <a class="btn btn-ghost btn-lg" id="github-bottom" href="#" target="_blank" rel="noopener">查看源码</a>
+      <a class="btn btn-ghost btn-lg" href="/download/xinpress-server-v1.1.0.tar.gz" rel="noopener">下载服务器版</a>
     </div>
   </div>
 </section>
 
 <footer>
   <span>© 2026 新页 XinPress · MIT 开源</span>
-  <span><a href="#features">特性</a> · <a href="#install">安装</a> · <a href="#" id="github-foot">GitHub</a></span>
+  <span><a href="#features">特性</a> · <a href="#install">云部署</a> · <a href="#server">服务器版</a> · <a href="#" id="github-foot">GitHub</a></span>
 </footer>
 
 <script>
